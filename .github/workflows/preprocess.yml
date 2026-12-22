@@ -1,0 +1,22 @@
+name: Preprocessing Wine Quality
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preprocess:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.7'
+      - run: python -m pip install -r requirements.txt
+      - run: python preprocessing/automate_Nugroho-Ardiyanto.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wine-preprocessing
+          path: preprocessing/wine_preprocessing/*.csv
+          if-no-files-found: error
